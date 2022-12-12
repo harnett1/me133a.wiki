@@ -8,7 +8,7 @@ Intended order (sidebar only does it alphabetically)
 * Subset motion of tracking - [drivemotion Package](https://github.com/harnett1/me133a/wiki/drivemotion-Package)
 * Additional nodes - [bounce Package](https://github.com/harnett1/me133a/wiki/bounce-Package)
 * Executable - [gazebo_bounce.launch.py Launch File](https://github.com/harnett1/me133a/wiki/gazebo_bounce.launch.py-Launch-File)
-* CAD - [XACRO/URDF Files](https://github.com/harnett1/me133a/wiki/XACRO-URDF-Files)
+* CAD - [XACRO and URDF Files](https://github.com/harnett1/me133a/wiki/XACRO-URDF-Files)
 
 ## Introduction
 
