@@ -6,23 +6,23 @@ In order to import the model to Gazebo, we used the Solidworks to URDF exporter 
 1. Add a world-frame joint (`world` and `locate`) to attach the base_link to the world.
 2. Add a tip-frame joint (`tip` and `attach-tip`) to attach `Link7` to the tip.
 3. Add hardware interfacing for each joint with the motors after joint declarations. For example:
-`<ros2_control name="GazeboSystem" type="system">
-<hardware>
-      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
-    </hardware>
+`<ros2_control name="GazeboSystem" type="system">`
+`<hardware>`
+      `<plugin>gazebo_ros2_control/GazeboSystem</plugin>`
+    `</hardware>`
 
-    <joint name="theta1">
-      <state_interface   name="position"/>
-      <state_interface   name="velocity"/>
-      <command_interface name="velocity"/>
-    </joint>
+    `<joint name="theta1">`
+      `<state_interface   name="position"/>`
+      `<state_interface   name="velocity"/>`
+      `<command_interface name="velocity"/>`
+    `</joint>`
 
-    |
-    |
-    |
+    `|`
+    `|`
+    `|`
 
-  </ros2_control>
-`
+  `</ros2_control>`
+
 4. Add plugin for Gazebo to connect to ROS
 `  <gazebo>
     <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
