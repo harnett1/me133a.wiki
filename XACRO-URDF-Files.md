@@ -2,34 +2,16 @@ We wanted to have the ability to hit the ball with an actual paddle but were una
 
 ## URDF to XACRO
 
-In order to import the model to Gazebo, we used the Solidworks to URDF exporter to define all the individual links and get a URDF file for the arm along with the meshes and STL files for each link. We then had to edit the URDF in the following ways to convert it to an XACRO file, which Gazebo wanted to upload the model:
-1. Add a world-frame joint (`world` and `locate`) to attach the base_link to the world.
-2. Add a tip-frame joint (`tip` and `attach-tip`) to attach `Link7` to the tip.
-3. Add hardware interfacing for each joint with the motors after joint declarations. For example:
-`<ros2_control name="GazeboSystem" type="system">`
- <hardware>
-    <plugin>gazebo_ros2_control/GazeboSystem</plugin>`
- </hardware>`
+In order to import the model to Gazebo, we used the Solidworks to URDF exporter to define all the individual links and get a URDF file for the arm along with the meshes and STL files for each link. We structured the file in the following ways to convert it to an XACRO file, which Gazebo wanted to upload the model.
 
-    <joint name="theta1">`
-      <state_interface   name="position"/>`
-      <state_interface   name="velocity"/>`
-      <command_interface name="velocity"/>`
-    </joint>`
+### Joint Declarations
 
-     |
-     |
-     |
+Each joint was connected to its parent and child link. We had to add a world-frame joint (`world` and `locate`) to attach the base_link to the world. Similarly, we had to add a tip-frame joint (`tip` and `attach-tip`) to attach `Link7` to the tip.
 
- </ros2_control>`
+### Hardware Declarations
 
-4. Add plugin for Gazebo to connect to ROS
-`  <gazebo>
-    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
-      <parameters>$(find gazebodemo)/config/sevenDOF_control_parameters.yaml</parameters>
-    </plugin>
-  </gazebo>
-`
+We needed to add hardware interfacing for each joint with the motors after joint declarations. This also required adding the plugin for Gazebo to connect to ROS.
+
 
 ## Issues with Implementation
 
