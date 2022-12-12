@@ -24,7 +24,7 @@ This callback function receives link states from Gazebo. Specifically, it looks 
 
 ## `Trajectory` Class
 
-Here, the desired joint positions are calculated and changed. Information about actual joint states and states of other nodes are read in from `GazeboNodeInterface` in `evaluate()`. See the `Trajectories and Path Planning Algorithms` page for details the theory behind the polynomial interpolation calculations in both functions.
+Here, the desired joint positions are calculated and changed. Information about actual joint states and states of other nodes are read in from `GazeboNodeInterface` in `evaluate()`. See the [`Trajectories and Path Planning Algorithms`](https://github.com/harnett1/me133a/wiki/Trajectories-and-Path-Planning-Algorithms) page for details the theory behind the polynomial interpolation calculations in both functions.
 
 ### Key Attributes
 * KinematicChain object
