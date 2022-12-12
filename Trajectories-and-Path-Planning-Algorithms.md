@@ -1,3 +1,5 @@
+Our approach to creating splines and tracking/hitting the ball are some of the cool features we spent the most time on.
+
 ## Calculating Trajectories: Polynomial Interpolation
 
 To actually calculate a trajectory from Point A to Point B, we decided to use the method of polynomial interpolation. We set our y-matrix with time and position values of our desired stop and start points. 
