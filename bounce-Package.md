@@ -1,4 +1,4 @@
-This package was the given package for initializing a bouncing ball node. As such, documentation will be brief.
+This package was the given file for initializing a bouncing ball node. As such, documentation will be brief.
 
 ## `DemoNode` Class
 
