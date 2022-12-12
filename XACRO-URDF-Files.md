@@ -17,7 +17,7 @@ In order to import the model to Gazebo, we used the Solidworks to URDF exporter 
       <command_interface name="velocity"/>
     </joint>
 
-    ...
+    (con't for each joint)
 
   </ros2_control>
 `
