@@ -1,3 +1,4 @@
 Welcome to the me133a wiki!
 
-We present our report in the form of a wiki to help the reader follow sections of code we highlight :)
+This portion of the report serves to give more detail about the code structure from an objective/documentation perspective. For more analysis and discussion, see the report.
+
