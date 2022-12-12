@@ -2,6 +2,14 @@
 
 This portion of the report serves to give more detail about the code structure from an objective/documentation perspective. For more analysis and discussion, see the report.
 
+Intended order (sidebar only does it alphabetically)
+* Theory - [Trajectories and Path Planning Algorithms](https://github.com/harnett1/me133a/wiki/Trajectories-and-Path-Planning-Algorithms)
+* Meat of tracking/hitting - [trackgui Package](https://github.com/harnett1/me133a/wiki/trackgui-Package)
+* Subset motion of tracking - [drivemotion Package](https://github.com/harnett1/me133a/wiki/drivemotion-Package)
+* Additional nodes - [bounce Package](https://github.com/harnett1/me133a/wiki/bounce-Package)
+* Executable - [gazebo_bounce.launch.py Launch File](https://github.com/harnett1/me133a/wiki/gazebo_bounce.launch.py-Launch-File)
+* CAD - [XACRO/URDF Files](https://github.com/harnett1/me133a/wiki/XACRO-URDF-Files)
+
 ## Introduction
 
 ### Our GOURD-geous robot: An Overview of the Design of and Challenges with Creating a Squash-Playing Robot
