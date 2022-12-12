@@ -38,7 +38,11 @@ This function implements the main algorithm for computing the spline and changin
 
 Additional features: A weighted inverse Jacobian is also used to ensure that calculations for singular points do not blow up the desired joint positions. For best performance, using a 3rd degree polynomial was also used. a 5th degree caused the arm to become unstable. Moreover, a convergence bandwidth of `lambda = 10` proved best.
 
+### `jointnames()`
 
-## `getSplineCoeffs()`
+Returns the names of the joint names for the URDF.
+
+
+### `getSplineCoeffs()`
 
 This function computes the coefficients for the spline. It takes in the time values and coordinates for each point desired to be hit in the spline.
