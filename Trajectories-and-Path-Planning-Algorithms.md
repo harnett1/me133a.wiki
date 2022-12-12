@@ -2,7 +2,7 @@
 
 To actually calculate a trajectory from Point A to Point B, we decided to use the method of polynomial interpolation. We set our y-matrix with time and position values of our desired stop and start points. 
 
-![](https://github.com/harnett1/me33a/blob/main/polynomial_interpolation_equations.png)
+![](https://github.com/harnett1/me33a/blob/main/report_images/polynomial_interpolation_equations.png)
 Image taken from report.
 
 We created a function to solve for the polynomial spline coefficients, `Trajectory.getSplineCoeffs()`. This function takes in the y-matrix (seen in Figure 6) as an argument and creates the polynomial matrix. It then uses a pseudoinverse to calculate the coefficient matrix. In every segment, we chose to reset to a known location (-0.6, 0.1, 0.0) to mimic resetting a player’s racket position after a hit in squash. This was also ideal since every ball could be tracked from a known starting position that the joints could comfortably approach. Our code is set up such that it is easy to change the start position, in order to allow users to choose to start a new segment from the previous position of the robot rather than our reset point. 
@@ -33,5 +33,5 @@ We hoped that this would create a slow and continuous motion with the tip tracki
 
 When the ball gets hit or bounces off a wall, it moves in a pure parabolic motion because we created ideal conditions in Gazebo and the only force acting on the ball is gravity when it is not in contact with anything. We attempted to use this fact to track the ball’s position and velocity and predict where it would be in the next few seconds. At first, we decided to set two checkpoints - one at a 1 meter radius from the origin and another at a 3 meter radius from the origin. We used the outer radius as the distance at which we would actually start detecting the ball. At that point, we used the ball’s position and velocity to predict its path and find the location and time at which it would intersect the inner sphere. We then created a single spline from the paddles current position to the intersection location and set a time constraint so that the arm would move to the ball at the correct time and make the hit. We wrote out the code but this approach took too long to debug as there were multiple different factors that could have been the issue so we opted to try a simpler approach.
 
-![](https://github.com/harnett1/me33a/blob/main/projectile_equations.png)
+![](https://github.com/harnett1/me33a/blob/main/report_images/projectile_equations.png)
 Image taken from report.
