@@ -9,6 +9,12 @@ We created a function to solve for the polynomial spline coefficients, `Trajecto
 
 The computation of the trajectory and spline along with the inverse kinematics to find the respective joint positions and the motion to those positions all occurs in the `evaluate()` function of the Trajectory class. This function is periodically called to create motion in the arm. In the beginning of the `evaluate()` funcion, the y-matrix for polynomial interpolation is created with the starting point being (-0.6, 0.1, 0.0) and the ending point being the current `x,y,z` coordinates of the ball. The function `getSplineCoeffs()` is then called to get the coefficients of the spline from the start point to the end point. We then use the coefficients to actually define the spline for the position and velocity of the tip in the `x, y, and z` directions. We have 6 separate splines as a result - 3 for position (`x`) and 3 for velocity (`xdot`). We chose to use a weighted Jacobian inverse with `gamma = 0.1` and calculated `qdo`t using the explicit inverse kinematics formula `qdot = J^-1(xdot + lambda*xerror)`. We calculated the joint positions with `q = q + qdot*dt` and used the `Trajectory.setjoints()` function to actually move the arm to these positions. The `evaluate()` function therefore handles the responsibility of moving the arm as desired.
 
+### Testing in `Matplotlib`
+
+This method was first tested with `Matplotlib` to visually validate the splines generated. See the code [here](https://github.com/harnett1/me133a/blob/2e3dcc6be596120d8c6ad00d2340523f7c1bea0b/plot_trajectories.ipynb).
+
+### Callback timing issues
+
 There are certain positions in the squash court that our stationary robot cannot reach. In order to prevent the robot from unnecessarily overextending and running into singularities, we wanted to control when `evaluate()` was called within the `GazeboNodeInterface.cb_gazebo()` function. We also mistakenly thought that calling `evaluate()` on the 10ms clock would result in unnecessary overwriting of previous calls to evaluate().
 
 ## Tracking and Meeting the Ball
